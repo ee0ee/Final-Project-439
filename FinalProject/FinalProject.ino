@@ -12,6 +12,7 @@
         pinMode(buzzer, OUTPUT); // Sets the buzzer pin for output
         pinMode(trig, OUTPUT); // Sets the trig pin for output (sending signals)
         pinMode(echo, INPUT); // Sets the echo pin for input (receiving signals)
+        delay(200);
     }
 
     void loop() {
@@ -27,7 +28,6 @@
         // Take readings with ultrasonic sensor
         if (mute) { // If mute is true
             digitalWrite(buzzer, LOW);
-            digitalWrite(redPin, LOW);
             digitalWrite(bluPin, LOW);
             digitalWrite(trig, LOW); // Deactivate the sensor
             delay(5); // Wait 5 ms
@@ -38,18 +38,20 @@
             duration = pulseIn(echo, HIGH); // Measure the sensor ping
             inches = duration / 74 / 2; // Convert the duration to a distance in inches
             if (inches < 36) { // If the distance is within 36 inches (tbd)
-                mute = false;
+                mute = false; // Sets mute to false
             }
+            Serial.println(inches);
+            delay(50);
         } else { // If mute is false
-            digitalWrite(buzzer, LOW);
+            digitalWrite(buzzer, HIGH); // Sets buzzer to low
+            digitalWrite(bluPin, LOW); // Sets blue LED to low
+            delay(100); // Waits 100 ms
+            digitalWrite(bluPin, HIGH); // Sets blue LED to high
+            delay(100); // Waits 100 ms
+            // digitalWrite(buzzer, HIGH);
             digitalWrite(bluPin, LOW);
-            delay(100);
+            delay(100); // Waits 100 ms
             digitalWrite(bluPin, HIGH);
-            delay(100);
-            digitalWrite(buzzer, HIGH);
-            digitalWrite(bluPin, LOW);
-            delay(100);
-            digitalWrite(bluPin, HIGH);
-            delay(100);
+            delay(100); // Waits 100 ms
         }
     }
