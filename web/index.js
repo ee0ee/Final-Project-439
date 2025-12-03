@@ -16,17 +16,27 @@ function setup() {
 // Creates the visuals
 function draw() {
     const portIsOpen = checkPort(); // Check whether the port is open (see checkPort function below)
-    if (!portIsOpen) return; // Returns (exit the loop) if the port isn't open
-    let str = port.readUntil("\n"); // Reads from the port until reaching a new line
-    if (str.length == 0) return; // Returns if nothing is read
-    let positionArray = str.trim().split(","); // Trims whitespace, splits array elements by commas
-    elementSize = min(windowWidth, windowHeight) * 0.3; // Limits size of the main elements
+    if (!portIsOpen) return; // Return (exit the loop) if the port isn't open
+    let str = port.readUntil("\n"); // Read from the port until reaching a new line
+    if (str.length == 0) return; // Return if nothing is read
+    let inputStr = str.trim;
+    elementSize = min(windowWidth, windowHeight) * 0.3; // Limit size of the main elements
 
     clear(); // Clear the canvas
-    background(0); // Make the background black
+    if (inputStr == "1") { // Input is 1 if sensor is not triggered
+        background(0); // Black background
+    } else { // If the sensor is triggered
+        background("red"); // Red background
+    }
     translate(windowWidth / 2, windowHeight / 2); // Move the origin to the center
 
-    fill("red"); // Sets color for text/objects
+    fill("white"); // Sets color for text/objects
+}
+
+function keyTyped() { // If a character key is pressed
+    if (key === "m") { // If the M key is pressed
+        port.write("1"); // Write "1" to the port
+    }
 }
 
 // Helper function to set up the serial
